@@ -47,6 +47,11 @@ def system_status(db: Session = Depends(get_db)):
                 "spotify": spotify_configured(),
                 "object_storage": object_storage_configured(),
             },
+            "security": {
+                "secret_key_configured": bool(settings.secret_key),
+                "session_secret_configured": bool(settings.session_secret or settings.secret_key),
+                "password_hashing": "bcrypt",
+            },
             "base_url": settings.base_url,
             "creator": settings.creator_name,
             "owner": settings.owner_name,

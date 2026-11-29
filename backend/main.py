@@ -19,6 +19,7 @@ from backend.middleware.error_handler import (
 from backend.middleware.rate_limit import RateLimiter, client_identifier
 from backend.middleware.request_logging import log_request
 from backend.models import User
+from backend.routes.auth import login as login_alias, register as register_alias
 from backend.routes import (
     account_router,
     admin_router,
@@ -112,6 +113,8 @@ async def request_middleware(request: Request, call_next):
 
 
 app.include_router(auth_router)
+app.add_api_route("/api/register", register_alias, methods=["POST"], name="api-register-alias")
+app.add_api_route("/api/login", login_alias, methods=["POST"], name="api-login-alias")
 app.include_router(account_router)
 app.include_router(api_keys_router)
 app.include_router(plans_router)

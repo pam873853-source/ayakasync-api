@@ -1,3 +1,5 @@
+import pytest
+
 from backend.models import User
 from backend.services import auth_service
 from backend.utils.security import hash_password, verify_password
@@ -11,6 +13,15 @@ def test_register_hashes_password_and_assigns_user_role(db):
     assert not verify_password("wrong-password", user.password_hash)
     assert user.role == "user"
     assert user.is_active is True
+
+
+def test_register_rejects_existing_user(db):
+    auth_service.register_user(db, "AyakaSync", "ayakasync@example.com", "password123", None)
+    db.flush()
+    with pytest.raises(ValueError, match="user sudah ada"):
+        auth_service.register_user(db, "AyakaSync", "other@example.com", "password123", None)
+    with pytest.raises(ValueError, match="user sudah ada"):
+        auth_service.register_user(db, "OtherUser", "ayakasync@example.com", "password123", None)
 
 
 def test_login_and_session(db):

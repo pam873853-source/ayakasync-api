@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, Request, Response
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.config import get_settings
@@ -37,6 +38,12 @@ def register(payload: RegisterRequest, request: Request, response: Response, db:
     except ValueError as exc:
         db.rollback()
         raise AppError(str(exc), code=400, error_type="BAD_REQUEST") from exc
+    except IntegrityError as exc:
+        db.rollback()
+        raise AppError("user sudah ada", code=400, error_type="USER_ALREADY_EXISTS") from exc
+    except RuntimeError as exc:
+        db.rollback()
+        raise AppError(str(exc), code=503, error_type="SESSION_SECRET_NOT_CONFIGURED") from exc
     set_session_cookie(response, token)
     return success("Registration successful", {"user": auth_service.user_public(user), "csrf_token": csrf_token})
 
@@ -51,6 +58,9 @@ def login(payload: LoginRequest, request: Request, response: Response, db: Sessi
     except ValueError as exc:
         db.rollback()
         raise AppError(str(exc), code=401, error_type="AUTHENTICATION_ERROR") from exc
+    except RuntimeError as exc:
+        db.rollback()
+        raise AppError(str(exc), code=503, error_type="SESSION_SECRET_NOT_CONFIGURED") from exc
     set_session_cookie(response, token)
     return success("Login successful", {"user": auth_service.user_public(user), "csrf_token": csrf_token, "must_change_password": user.must_change_password})
 

@@ -202,6 +202,50 @@ const setupModals = () => {
   });
 };
 
+const setupBottomNav = () => {
+  const nav = document.querySelector(".bottom-nav");
+  if (!nav) return;
+  const links = [...nav.querySelectorAll("a")];
+  const normalize = (value) => value.replace(/\/+$/, "") || "/";
+  const updateActive = () => {
+    const current = normalize(window.location.pathname);
+    let best = null;
+    links.forEach((link) => {
+      const href = normalize(new URL(link.href, window.location.origin).pathname);
+      const matches = href === "/" ? current === "/" : current === href || current.startsWith(`${href}/`);
+      if (matches) best = link;
+      link.classList.remove("is-active");
+      link.setAttribute("aria-current", "false");
+    });
+    if (best) {
+      best.classList.add("is-active");
+      best.setAttribute("aria-current", "page");
+    }
+  };
+  links.forEach((link) => {
+    link.addEventListener("click", () => {
+      links.forEach((node) => { node.classList.remove("is-active"); node.setAttribute("aria-current", "false"); });
+      link.classList.add("is-active");
+      link.setAttribute("aria-current", "page");
+    });
+  });
+  updateActive();
+  window.addEventListener("popstate", updateActive);
+};
+
+const setupScrollAnimation = () => {
+  if (!("IntersectionObserver" in window)) return;
+  const targets = document.querySelectorAll(".hero, .section, .card, .stat-card, .accordion");
+  targets.forEach((target) => target.classList.add("scroll-reveal"));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
+      entry.target.classList.toggle("scroll-up", entry.boundingClientRect.top > 0);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  targets.forEach((target) => observer.observe(target));
+};
+
 const setupSidebar = () => {
   const sidebar = document.querySelector("[data-sidebar]");
   const open = document.querySelector("[data-sidebar-open]");
@@ -221,6 +265,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSidebar();
   setupModals();
   setupChat();
+  setupBottomNav();
+  setupScrollAnimation();
   loadStats();
   refreshCsrf();
   icons();

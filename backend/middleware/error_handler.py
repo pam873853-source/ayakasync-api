@@ -5,6 +5,8 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from backend.utils.logger import logger
+
 from backend.utils.response import AppError, error
 
 ERROR_TYPE_BY_CODE = {
@@ -44,4 +46,5 @@ async def database_error_handler(request: Request, exc: SQLAlchemyError) -> JSON
 
 
 async def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    logger.exception("Unhandled request error", extra={"path": request.url.path, "method": request.method})
     return error_response(500, "Internal server error", "INTERNAL_SERVER_ERROR")

@@ -50,9 +50,9 @@ def register_user(db: DbSession, username: str, email: str, password: str, displ
     email = validate_email(email)
     validate_password(password)
     if db.query(User.id).filter(User.username.ilike(username)).first():
-        raise ValueError("Username is already taken")
+        raise ValueError("user sudah ada")
     if db.query(User.id).filter(User.email.ilike(email)).first():
-        raise ValueError("Email is already registered")
+        raise ValueError("user sudah ada")
     user = User(
         username=username,
         email=email,
