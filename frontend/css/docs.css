@@ -21,4 +21,11 @@ html[data-theme="dark"] .json-key { color: #c4b5fd; }
 html[data-theme="dark"] .json-string { color: #6ee7b7; }
 html[data-theme="dark"] .json-number { color: #fbbf24; }
 html[data-theme="dark"] .json-boolean { color: #93c5fd; }
-@media (max-width: 680px) { .docs-search { display: grid; } }
+.playground { margin-top: 14px; background: var(--surface); }
+.playground h3 { margin: 0; }
+.playground-tabs { display: flex; gap: 8px; margin: 12px 0; }
+.playground-panel { display: none; }
+.playground-panel.is-active { display: block; }
+.playground-loading { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 12px 0; }
+.playground [data-playground-curl] { white-space: pre-wrap; word-break: break-all; max-height: 220px; overflow: auto; }
+@media (max-width: 680px) { .docs-search { display: grid; } .playground-tabs { flex-wrap: wrap; } }

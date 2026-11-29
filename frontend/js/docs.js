@@ -44,6 +44,35 @@ const codeFor = (endpoint, language) => {
   return makeCurl(endpoint);
 };
 
+const validUrl = (value) => {
+  if (!value) return "";
+  try { new URL(value); return value; } catch { return ""; }
+};
+
+const renderPlayground = (endpoint) => `<section class="playground card" data-playground="${escapeHtml(endpoint.slug)}" data-method="${escapeHtml(endpoint.method)}" data-path="${escapeHtml(endpoint.path)}" aria-label="API Playground">
+  <h3>API Playground</h3>
+  <form class="form" data-playground-form>
+    <label>URL<input type="url" name="url" data-playground-url required placeholder="https://..." value="${escapeHtml(validUrl(exampleBody(endpoint).url))}"></label>
+    <label>X-API-Key<input type="password" name="api_key" data-try-api-key autocomplete="off" placeholder="${endpoint.requires_api_key ? "X-API-Key" : "Optional X-API-Key"}" value="${escapeHtml(apiKeyHeader())}"></label>
+    <label>Parameters JSON<textarea name="params" data-try-params>{}</textarea></label>
+    <label>Body JSON<textarea name="body" data-try-body>${escapeHtml(JSON.stringify(exampleBody(endpoint), null, 2))}</textarea></label>
+    <button class="btn btn-primary" type="submit" data-playground-submit>Kirim / Try It</button>
+  </form>
+  <div class="playground-loading" data-playground-loading hidden><div class="loading-spinner"></div><span>Loading...</span></div>
+  <div class="playground-tabs" role="tablist" aria-label="Playground result">
+    <button class="filter-chip is-active" type="button" role="tab" aria-selected="true" data-playground-tab="curl">cURL</button>
+    <button class="filter-chip" type="button" role="tab" aria-selected="false" data-playground-tab="response">Response</button>
+  </div>
+  <section class="playground-panel is-active" role="tabpanel" data-playground-panel="curl">
+    <pre class="code-block" data-playground-curl><code></code></pre>
+    <button class="btn btn-small" type="button" data-copy-playground-curl>Copy</button>
+  </section>
+  <section class="playground-panel" role="tabpanel" data-playground-panel="response" hidden>
+    <p class="endpoint-meta" data-playground-meta>Belum ada request.</p>
+    <div data-playground-response><div class="empty-state">Jalankan Kirim / Try It untuk melihat status code, waktu respon, dan JSON asli.</div></div>
+  </section>
+</section>`;
+
 const renderEndpoint = (endpoint) => {
   const id = `endpoint-${endpoint.slug}`;
   return `<details class="accordion endpoint-card" data-endpoint="${escapeHtml(endpoint.slug)}">
@@ -56,11 +85,7 @@ const renderEndpoint = (endpoint) => {
       <div class="code-actions"><button class="btn btn-small" type="button" data-copy-endpoint="${escapeHtml(endpoint.slug)}" data-copy-kind="url">Copy URL</button><button class="btn btn-small" type="button" data-copy-endpoint="${escapeHtml(endpoint.slug)}" data-copy-kind="curl">Copy CURL</button><button class="btn btn-small" type="button" data-copy-endpoint="${escapeHtml(endpoint.slug)}" data-copy-kind="javascript">Copy JavaScript</button><button class="btn btn-small" type="button" data-copy-endpoint="${escapeHtml(endpoint.slug)}" data-copy-kind="python">Copy Python</button></div>
       <div class="code-tabs" role="tablist">${languages.map((lang, index) => `<button class="btn btn-small code-tab ${index === 0 ? "is-active" : ""}" type="button" data-code-tab="${lang}">${lang === "node" ? "Node.js" : lang === "fetch" ? "JavaScript Fetch" : lang.toUpperCase()}</button>`).join("")}</div>
       <pre class="code-block" data-code-output="${escapeHtml(endpoint.slug)}"><code>${escapeHtml(codeFor(endpoint, "curl"))}</code></pre>
-      <details class="accordion"><summary>Try It</summary><div class="accordion-body"><form data-try-it="${escapeHtml(endpoint.slug)}" class="form">
-        <input type="password" data-try-api-key autocomplete="off" placeholder="X-API-Key" value="${escapeHtml(apiKeyHeader())}">
-        <label>Parameters JSON<textarea data-try-params>{}</textarea></label><label>Body JSON<textarea data-try-body>${escapeHtml(JSON.stringify(exampleBody(endpoint), null, 2))}</textarea></label>
-        <button class="btn btn-primary" type="submit">Submit</button><div data-try-result="${escapeHtml(endpoint.slug)}"></div>
-      </form></div></details>
+      ${renderPlayground(endpoint)}
       <p class="muted">Provider status dan konfigurasi ditampilkan dari backend. Tidak ada hasil palsu.</p>
     </div>
   </details>`;
@@ -110,6 +135,49 @@ const load = async () => {
 
 const findEndpoint = (slug) => endpoints.find((endpoint) => endpoint.slug === slug);
 
+const readJson = (value, fallback) => {
+  if (!value || !value.trim()) return fallback;
+  return JSON.parse(value);
+};
+
+const shellQuote = (value) => `'${String(value ?? "").replace(/'/g, `'\\''`)}'`;
+
+const buildPlaygroundRequest = (form, playground) => {
+  const params = readJson(form.querySelector("[data-try-params]")?.value || "{}", {});
+  const body = readJson(form.querySelector("[data-try-body]")?.value || "{}", {});
+  const enteredUrl = form.querySelector("[data-playground-url]")?.value.trim() || "";
+  const apiKey = form.querySelector("[data-try-api-key]")?.value.trim() || "";
+  const method = playground.dataset.method || "GET";
+  const path = playground.dataset.path || "";
+  const url = new URL(path, window.location.origin);
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) url.searchParams.set(key, String(value));
+  });
+  const hasUrlParam = Object.prototype.hasOwnProperty.call(params || {}, "url") || String(path).includes("url");
+  if (enteredUrl && hasUrlParam) {
+    url.searchParams.set("url", enteredUrl);
+    if (method !== "GET" && body && typeof body === "object") body.url = enteredUrl;
+  }
+  const headers = { "Content-Type": "application/json" };
+  if (apiKey) headers["X-API-Key"] = apiKey;
+  const options = { method, headers, credentials: "include" };
+  if (method !== "GET" && method !== "HEAD") options.body = JSON.stringify(body || {});
+  return { url: url.toString(), options };
+};
+
+const renderCurl = (form, playground) => {
+  let request;
+  try { request = buildPlaygroundRequest(form, playground); } catch { return; }
+  const parts = [`curl -X ${request.options.method} ${shellQuote(request.url)}`];
+  const headers = request.options.headers || {};
+  Object.entries(headers).forEach(([key, value]) => parts.push(`-H ${shellQuote(`${key}: ${value}`)}`));
+  if (request.options.body) parts.push(`--data-raw ${shellQuote(request.options.body)}`);
+  const output = playground.querySelector("[data-playground-curl]");
+  if (output) output.textContent = parts.join(" \\\n  ");
+};
+
+const updateCurl = (form, playground) => renderCurl(form, playground);
+
 document.addEventListener("click", (event) => {
   const category = event.target.closest("[data-category]");
   if (category) { activeCategory = category.dataset.category; renderCategories(); render(); }
@@ -136,6 +204,26 @@ document.addEventListener("click", (event) => {
   }
   const searchButton = event.target.closest("[data-endpoint-search-button]");
   if (searchButton) { activeQuery = document.querySelector("[data-endpoint-search]")?.value || ""; render(); }
+  const copyCurl = event.target.closest("[data-copy-playground-curl]");
+  if (copyCurl) {
+    const panel = copyCurl.closest(".playground");
+    copyText(panel.querySelector("[data-playground-curl]")?.textContent || "");
+  }
+  const playgroundTab = event.target.closest("[data-playground-tab]");
+  if (playgroundTab) {
+    const panelRoot = playgroundTab.closest(".playground");
+    const selected = playgroundTab.dataset.playgroundTab;
+    panelRoot.querySelectorAll("[data-playground-tab]").forEach((node) => {
+      const active = node.dataset.playgroundTab === selected;
+      node.classList.toggle("is-active", active);
+      node.setAttribute("aria-selected", String(active));
+    });
+    panelRoot.querySelectorAll("[data-playground-panel]").forEach((node) => {
+      const active = node.dataset.playgroundPanel === selected;
+      node.classList.toggle("is-active", active);
+      node.hidden = !active;
+    });
+  }
 });
 
 document.addEventListener("change", (event) => {
@@ -143,41 +231,60 @@ document.addEventListener("change", (event) => {
 });
 
 document.addEventListener("submit", async (event) => {
-  const form = event.target.closest("[data-try-it]");
+  const form = event.target.closest("[data-playground-form]");
   if (!form) return;
   event.preventDefault();
-  const slug = form.dataset.tryIt;
-  const endpoint = findEndpoint(slug);
-  const result = document.querySelector(`[data-try-result="${slug}"]`);
-  const button = form.querySelector("button[type=submit]");
-  let params = {};
-  let body = {};
-  try {
-    params = JSON.parse(form.querySelector("[data-try-params]").value || "{}");
-    body = JSON.parse(form.querySelector("[data-try-body]").value || "{}");
-  } catch {
-    result.innerHTML = `<div class="error-state">JSON parameter tidak valid.</div>`;
-    return;
-  }
+  const playground = form.closest("[data-playground]");
+  const slug = playground.dataset.playground;
+  const responsePanel = playground.querySelector("[data-playground-panel=response]");
+  const result = playground.querySelector("[data-playground-response]");
+  const meta = playground.querySelector("[data-playground-meta]");
+  const loading = playground.querySelector("[data-playground-loading]");
+  const button = form.querySelector("[data-playground-submit]");
+  if (!form.reportValidity()) return;
+  renderCurl(form, playground);
+  playground.querySelectorAll("[data-playground-tab]").forEach((node) => {
+    const active = node.dataset.playgroundTab === "response";
+    node.classList.toggle("is-active", active);
+    node.setAttribute("aria-selected", String(active));
+  });
+  playground.querySelectorAll("[data-playground-panel]").forEach((node) => {
+    const active = node.dataset.playgroundPanel === "response";
+    node.classList.toggle("is-active", active);
+    node.hidden = !active;
+  });
+  loading.hidden = false;
   button.disabled = true;
-  button.textContent = "Loading...";
+  const started = performance.now();
   try {
-    const apiKey = form.querySelector("[data-try-api-key]").value.trim();
-    const payload = await api(`/api/docs/try-it?slug=${encodeURIComponent(slug)}`, { method: "POST", headers: apiKey ? { "X-API-Key": apiKey } : {}, body: JSON.stringify({ params, body, api_key: apiKey || null }) });
-    const data = payload.data || {};
-    result.innerHTML = `<div class="card"><p><strong>HTTP ${data.status_code}</strong> · ${data.response_time}</p></div>`;
-    renderJson(result.querySelector(".card"), data.response);
-    result.querySelector(".card").insertAdjacentHTML("afterbegin", `<p><strong>HTTP ${data.status_code}</strong> · ${data.response_time}</p>`);
+    const request = buildPlaygroundRequest(form, playground);
+    updateCurl(form, playground);
+    const response = await fetch(request.url, request.options);
+    const elapsed = Math.round(performance.now() - started);
+    const raw = await response.text();
+    let parsed = raw;
+    try { parsed = raw ? JSON.parse(raw) : null; } catch { parsed = raw; }
+    meta.innerHTML = `<span class="badge ${response.ok ? "badge-get" : "badge-error"}">HTTP ${response.status}</span> <span>${elapsed} ms</span> <span>${escapeHtml(response.statusText || "")}</span>`;
+    renderJson(result, parsed);
+    if (!response.ok) {
+      const message = parsed?.message || parsed?.detail || raw || `HTTP ${response.status}`;
+      result.insertAdjacentHTML("afterbegin", `<div class="error-state"><strong>Error ${response.status}</strong><span>${escapeHtml(message)}</span></div>`);
+    }
   } catch (error) {
-    result.innerHTML = `<div class="error-state">${escapeHtml(error.message)}</div>`;
+    const elapsed = Math.round(performance.now() - started);
+    meta.innerHTML = `<span class="badge badge-error">Network Error</span> <span>${elapsed} ms</span>`;
+    renderJson(result, { error: error.message || String(error) });
+    result.insertAdjacentHTML("afterbegin", `<div class="error-state"><strong>Request failed</strong><span>${escapeHtml(error.message || String(error))}</span></div>`);
   } finally {
+    loading.hidden = true;
     button.disabled = false;
-    button.textContent = "Submit";
   }
 });
 
 document.addEventListener("input", (event) => {
   if (event.target.matches("[data-endpoint-search]")) { activeQuery = event.target.value; render(); }
+  const form = event.target.closest("[data-playground-form]");
+  if (form) renderCurl(form, form.closest("[data-playground]"));
 });
 
 document.addEventListener("DOMContentLoaded", () => { load(); refreshCsrf(); });
