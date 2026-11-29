@@ -62,6 +62,10 @@ class Settings(BaseSettings):
 
     download_provider_base_url: str = ""
     download_provider_api_key: str = ""
+    download_provider: str = "yt-dlp"
+    tiktok_api_key: str = ""
+    rapidapi_key: str = ""
+    rapidapi_host: str = ""
     download_max_file_bytes: int = 100 * 1024 * 1024
     download_timeout_seconds: int = 60
 

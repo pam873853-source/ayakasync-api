@@ -57,6 +57,13 @@ const loadRedeem = async () => {
   } catch (error) { renderError(document.querySelector("[data-admin-redeem]"), error.message); }
 };
 
+const loadProviders = async () => {
+  try {
+    const payload = await api("/api/admin/providers");
+    renderJson(document.querySelector("[data-admin-providers]"), payload.data || {});
+  } catch (error) { renderError(document.querySelector("[data-admin-providers]"), error.message); }
+};
+
 const loadSettings = async () => {
   try {
     const payload = await api("/api/admin/settings");
@@ -104,4 +111,4 @@ document.addEventListener("submit", async (event) => {
   const redeemForm = event.target.closest("[data-redeem-admin-form]"); if (redeemForm) { event.preventDefault(); const data = Object.fromEntries(new FormData(redeemForm)); const body = { code: data.code || null, discount_type: data.discount_type, discount_value: data.discount_value, max_uses: data.max_uses === "" ? null : Number(data.max_uses), per_user_limit: Number(data.per_user_limit || 1), applicable_plans: data.applicable_plans ? data.applicable_plans.split(",").map((value) => value.trim()).filter(Boolean) : [] }; try { await api("/api/admin/redeem", { method: "POST", body: JSON.stringify(body) }); redeemForm.reset(); await loadRedeem(); } catch (error) { toast(error.message, "error"); } }
 });
 
-document.addEventListener("DOMContentLoaded", async () => { await refreshCsrf(); await loadDashboard(); await loadUsers(); await loadEndpoints(); await loadPlans(); await loadPayments(); await loadRedeem(); await loadSettings(); await loadLogs(); });
+document.addEventListener("DOMContentLoaded", async () => { await refreshCsrf(); await loadDashboard(); await loadUsers(); await loadEndpoints(); await loadPlans(); await loadPayments(); await loadRedeem(); await loadSettings(); await loadProviders(); await loadLogs(); });

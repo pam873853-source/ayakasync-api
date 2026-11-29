@@ -3,6 +3,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy.orm import Session
 
+from backend.config import get_settings
 from backend.database import get_db
 from backend.middleware.api_auth import current_session, require_admin, verify_csrf
 from backend.models import AdminLog, APIEndpoint, APIKey, Payment, PaymentProof, Plan, RedeemCode, RedeemHistory, Subscription, SystemSetting, User
@@ -13,6 +14,10 @@ from backend.schemas.plan import PlanUpdate
 from backend.schemas.redeem import RedeemCreate, RedeemGenerate, RedeemUpdate
 from backend.services import payment_service, redeem_service, statistics_service
 from backend.services.admin_service import log_admin
+from backend.services.ai_service import ai_provider_configured
+from backend.services.downloader_service import download_provider_status
+from backend.services.object_storage import object_storage_configured
+from backend.services.spotify_service import spotify_configured
 from backend.services.api_key_service import key_public
 from backend.services.auth_service import user_public
 from backend.services.endpoint_service import create_endpoint, endpoint_public, update_endpoint
@@ -361,6 +366,22 @@ def admin_delete_redeem(redeem_id: int, request: Request, db: Session = Depends(
 def admin_redeem_history(db: Session = Depends(get_db), admin: User = Depends(require_admin), limit: int = Query(default=100, ge=1, le=200)):
     history = db.query(RedeemHistory).order_by(RedeemHistory.created_at.desc()).limit(limit).all()
     return success("Redeem history retrieved", [{"id": h.id, "redeem_code_id": h.redeem_code_id, "user_id": h.user_id, "payment_id": h.payment_id, "discount_amount": str(h.discount_amount), "amount_before": str(h.amount_before), "amount_after": str(h.amount_after), "created_at": h.created_at.isoformat()} for h in history])
+
+
+@router.get("/providers")
+def admin_providers(db: Session = Depends(get_db), admin: User = Depends(require_admin)):
+    settings = get_settings()
+    return success(
+        "Provider status retrieved",
+        {
+            "download": download_provider_status(),
+            "ai": {"active": ai_provider_configured()},
+            "spotify": {"active": spotify_configured()},
+            "object_storage": {"active": object_storage_configured()},
+            "database": {"active": bool(settings.database_url)},
+            "session": {"active": bool(settings.session_secret or settings.secret_key)},
+        },
+    )
 
 
 @router.get("/settings")

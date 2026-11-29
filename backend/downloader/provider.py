@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from sqlalchemy.orm import Session
 
 from backend.models import APIKey, DownloaderJob, User
-from backend.services.downloader_service import process_with_provider
+from backend.services.downloader_service import download_provider_mode, process_with_provider
 from backend.utils.response import AppError
 from backend.utils.validators import validate_downloader_url
 
@@ -46,7 +46,7 @@ async def process_download(db: Session, service: str, url: str, user: User | Non
         user_id=user.id if user else None,
         api_key_id=api_key.id if api_key else None,
         endpoint_id=endpoint_id,
-        provider="authorized_download_provider",
+        provider=download_provider_mode(),
         service=service,
         source_url=url,
         status="PROCESSING",

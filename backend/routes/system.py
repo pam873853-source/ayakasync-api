@@ -7,7 +7,7 @@ from backend.config import get_settings
 from backend.database import get_db, is_database_configured
 from backend.models import SystemSetting
 from backend.services.ai_service import ai_provider_configured
-from backend.services.downloader_service import download_provider_configured
+from backend.services.downloader_service import download_provider_configured, download_provider_status
 from backend.services.object_storage import object_storage_configured
 from backend.services.spotify_service import spotify_configured
 from backend.utils.response import success
@@ -43,7 +43,7 @@ def system_status(db: Session = Depends(get_db)):
             "maintenance_mode": maintenance_mode,
             "providers": {
                 "ai": ai_provider_configured(),
-                "download_provider": download_provider_configured(),
+                "download_provider": download_provider_status(),
                 "spotify": spotify_configured(),
                 "object_storage": object_storage_configured(),
             },

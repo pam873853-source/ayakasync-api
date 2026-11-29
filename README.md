@@ -315,7 +315,7 @@ print(response.json())
 
 Six downloader categories: TikTok MP3, TikTok MP4, YouTube MP3, YouTube MP4, Instagram, Spotify Metadata & Preview. Backend memvalidasi hostname, hanya http/https, blokir localhost/private IP, SSRF, userinfo, domain sesuai layanan, size, timeout, file type, dan limit. Tidak membypass login, konten privat, paywall, DRM, atau pembatasan teknis. Tidak memproses konten yang tidak boleh diunduh.
 
-Provider downloader berizin via `DOWNLOAD_PROVIDER_BASE_URL` dan `DOWNLOAD_PROVIDER_API_KEY`. Backend `POST {DOWNLOAD_PROVIDER_BASE_URL}/jobs`. Jika provider tidak dikonfigurasi atau gagal, status `FAILED`, error jelas, tidak respons sukses palsu. `downloader_jobs` menyimpan status.
+Provider downloader berizin via `DOWNLOAD_PROVIDER_BASE_URL` dan `DOWNLOAD_PROVIDER_API_KEY`. `DOWNLOAD_PROVIDER`, `TIKTOK_API_KEY`, `RAPIDAPI_KEY`, dan `RAPIDAPI_HOST` dapat dipakai sesuai provider. Backend `POST {DOWNLOAD_PROVIDER_BASE_URL}/jobs`. Jika provider berbayar tidak dikonfigurasi, backend memakai fallback gratis `yt-dlp` untuk sumber publik/berhak unduh; `DOWNLOAD_PROVIDER=yt-dlp`. Jika provider gagal, status `FAILED`, user melihat `Layanan download sedang dalam perawatan, coba lagi`, error asli + missing env dicatat server. `/api/admin/providers` menampilkan provider aktif/tidak aktif. `downloader_jobs` menyimpan status.
 
 Spotify memakai API resmi `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`; metadata + `preview_url` apabila tersedia resmi. `GET /api/downloader/spotify/preview`. Jika belum dikonfigurasi, `SPOTIFY_NOT_CONFIGURED`.
 
