@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docs — AYAKA SYNC API</title>
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/docs.css">
+  <link rel="icon" href="../public/assets/logo.svg" type="image/svg+xml">
+</head>
+<body data-page="docs">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top-header"><div class="nav-inner">
+    <button class="icon-button" type="button" data-sidebar-open aria-label="Open sidebar"><i data-lucide="menu"></i></button>
+    <a class="logo-mark" href="/" aria-label="AYAKA SYNC API home"><i data-lucide="star"></i></a><div class="brand"><strong>AYAKA SYNC API</strong><span>Dokumentasi API</span></div>
+    <div class="nav-actions"><button class="btn btn-secondary btn-small" type="button" data-theme-toggle>Dark Mode</button><button class="btn btn-primary btn-small" type="button" data-enterprise>Enterprise</button></div>
+  </div></header>
+  <aside class="sidebar" data-sidebar aria-hidden="true"><div class="sidebar-header"><strong>Menu</strong><button class="icon-button" type="button" data-sidebar-close aria-label="Close sidebar"><i data-lucide="x"></i></button></div><nav class="sidebar-nav"><a class="sidebar-link" href="/">Home</a><a class="sidebar-link" href="/docs">Dokumentasi API</a><a class="sidebar-link" href="/downloader">API Downloader</a><a class="sidebar-link" href="/profile#api-keys">API Key Management</a><a class="sidebar-link" href="/pages/statistics.html">Statistik</a><a class="sidebar-link" href="/pages/redeem.html">Redeem Code</a><a class="sidebar-link" href="/plans">Paket Langganan</a><a class="sidebar-link" href="/profile#payments">Riwayat Pembayaran</a><a class="sidebar-link" href="#chat-ai">Chat AI</a><a class="sidebar-link" href="/profile#settings">Pengaturan</a><a class="sidebar-link" href="https://github.com/pam873853-source" target="_blank" rel="noopener noreferrer">GitHub</a><a class="sidebar-link" href="https://whatsapp.com/channel/0029VbEbK4dHgZWWJmXFP52o" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a><a class="sidebar-link" href="/admin" data-admin-only hidden>Admin Panel</a></nav></aside><div class="sidebar-overlay" data-sidebar-close></div>
+  <main id="main" class="page">
+    <section class="hero"><h1>Dokumentasi API</h1><p>Cari endpoint, lihat parameter, copy contoh, dan jalankan Try It dengan API Key.</p></section>
+    <section class="docs-toolbar card" aria-label="Docs controls">
+      <div class="docs-search"><input type="search" data-endpoint-search placeholder="Cari endpoint..." aria-label="Cari endpoint"><button class="btn btn-primary" type="button" data-endpoint-search-button>Search</button></div>
+      <div class="docs-filters" data-category-filters></div>
+      <label>Filter HTTP method<select data-method-filter><option value="">Semua method</option><option>GET</option><option>POST</option><option>UPLOAD</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label>
+      <label>Input API Key<input type="password" data-api-key-input autocomplete="off" placeholder="ayaka_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"></label>
+      <div class="docs-filters"><button class="btn btn-small" type="button" data-copy-target="[data-api-key-input]">Copy</button><span class="endpoint-count" data-endpoint-count>Memuat endpoint...</span></div>
+    </section>
+    <section class="section"><div data-endpoint-list><div class="empty-state"><div class="loading-spinner"></div><span>Memuat endpoint...</span></div></div></section>
+  </main>
+  <nav class="bottom-nav" aria-label="Floating bottom navigation"><a href="/"><i data-lucide="sparkles"></i><span>Home</span></a><a class="is-active" href="/docs"><i data-lucide="book"></i><span>Docs</span></a><a href="/plans"><i data-lucide="shopping-cart"></i><span>Pland</span></a><a href="/profile"><i data-lucide="user"></i><span>Profil</span></a><a href="/admin" data-admin-only hidden><i data-lucide="shield"></i><span>Admin</span></a></nav>
+  <button class="chat-fab" type="button" data-chat-toggle id="chat-ai" aria-label="Open Chat AI"><i data-lucide="bot"></i></button><section class="chat-panel" data-chat-panel hidden aria-hidden="true"><div class="chat-header"><strong>Chat AI</strong><button class="icon-button" type="button" data-chat-close aria-label="Close chat"><i data-lucide="x"></i></button></div><div class="chat-log" data-chat-log></div><form class="chat-form" data-chat-form><input type="text" data-chat-input aria-label="Message"><button class="btn btn-primary" type="submit">Kirim</button></form></section><div class="toast-region" data-toast-region aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script><script type="module" src="../js/app.js"></script><script type="module" src="../js/docs.js"></script><script type="module" src="../js/auth.js"></script>
+</body>
+</html>

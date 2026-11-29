@@ -1,0 +1,24 @@
+.docs-toolbar { display: grid; gap: 10px; margin-bottom: 16px; }
+.docs-search { display: flex; gap: 8px; }
+.docs-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-chip { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px; padding: 7px 11px; }
+.filter-chip.is-active { background: var(--primary); color: var(--primary-text); }
+.endpoint-count { color: var(--muted); font-size: 13px; }
+.endpoint-card summary { align-items: flex-start; }
+.endpoint-path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+.endpoint-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 12px; }
+.param-table { width: 100%; border-collapse: collapse; }
+.param-table th, .param-table td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; font-size: 13px; }
+.code-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.code-tab.is-active { background: var(--primary); color: var(--primary-text); }
+.json-viewer { white-space: pre-wrap; word-break: break-word; }
+.json-key { color: #7c3aed; }
+.json-string { color: #047857; }
+.json-number { color: #b45309; }
+.json-boolean { color: #2563eb; }
+.json-null { color: #9ca3af; }
+html[data-theme="dark"] .json-key { color: #c4b5fd; }
+html[data-theme="dark"] .json-string { color: #6ee7b7; }
+html[data-theme="dark"] .json-number { color: #fbbf24; }
+html[data-theme="dark"] .json-boolean { color: #93c5fd; }
+@media (max-width: 680px) { .docs-search { display: grid; } }

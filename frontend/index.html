@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AYAKA SYNC API — One API. Multiple Possibilities.</title>
+  <meta name="description" content="AYAKA SYNC API menyediakan berbagai layanan API dalam satu platform yang cepat, praktis, dan mudah diintegrasikan.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/docs.css">
+  <link rel="icon" href="public/assets/logo.svg" type="image/svg+xml">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top-header">
+    <div class="nav-inner">
+      <button class="icon-button" type="button" data-sidebar-open aria-label="Open sidebar"><i data-lucide="menu"></i></button>
+      <a class="logo-mark" href="/" aria-label="AYAKA SYNC API home"><i data-lucide="star"></i></a>
+      <div class="brand"><strong>AYAKA SYNC API</strong><span>Created by ayakaapi</span></div>
+      <div class="nav-actions">
+        <button class="btn btn-secondary btn-small" type="button" data-theme-toggle>Dark Mode</button>
+        <button class="btn btn-primary btn-small" type="button" data-enterprise>Enterprise</button>
+      </div>
+    </div>
+  </header>
+  <aside class="sidebar" data-sidebar aria-hidden="true">
+    <div class="sidebar-header"><strong>AYAKA SYNC API</strong><button class="icon-button" type="button" data-sidebar-close aria-label="Close sidebar"><i data-lucide="x"></i></button></div>
+    <nav class="sidebar-nav" aria-label="Sidebar">
+      <a class="sidebar-link" href="/profile"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+      <a class="sidebar-link" href="/docs"><i data-lucide="book"></i>Dokumentasi API</a>
+      <a class="sidebar-link" href="/downloader"><i data-lucide="download"></i>API Downloader</a>
+      <a class="sidebar-link" href="/profile#api-keys"><i data-lucide="key"></i>API Key Management</a>
+      <a class="sidebar-link" href="/pages/statistics.html"><i data-lucide="chart-no-axes-column"></i>Statistik</a>
+      <a class="sidebar-link" href="/pages/redeem.html"><i data-lucide="ticket"></i>Redeem Code</a>
+      <a class="sidebar-link" href="/plans"><i data-lucide="package"></i>Paket Langganan</a>
+      <a class="sidebar-link" href="/profile#payments"><i data-lucide="history"></i>Riwayat Pembayaran</a>
+      <a class="sidebar-link" href="#chat-ai"><i data-lucide="bot"></i>Chat AI</a>
+      <a class="sidebar-link" href="/profile#settings"><i data-lucide="settings"></i>Pengaturan</a>
+      <a class="sidebar-link" href="https://github.com/pam873853-source" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i>GitHub</a>
+      <a class="sidebar-link" href="https://whatsapp.com/channel/0029VbEbK4dHgZWWJmXFP52o" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i>WhatsApp Channel</a>
+      <a class="sidebar-link" href="/admin" data-admin-only hidden><i data-lucide="shield"></i>Admin Panel</a>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" data-sidebar-close></div>
+  <main id="main" class="page">
+    <section class="hero">
+      <span class="badge">AYAKA SYNC API</span>
+      <h1>One API. Multiple Possibilities.</h1>
+      <p>AYAKA SYNC API menyediakan berbagai layanan API dalam satu platform yang cepat, praktis, dan mudah diintegrasikan.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="/docs">Get Started</a><a class="btn btn-secondary" href="/docs">Explore Documentation</a></div>
+    </section>
+    <section class="section" aria-labelledby="stats-title">
+      <div class="section-head"><div><h2 id="stats-title">Statistik Real-Time</h2><p>Angka diambil langsung dari database, bukan data palsu.</p></div><a class="btn btn-small" href="/pages/statistics.html">Statistik</a></div>
+      <div class="grid grid-3">
+        <article class="stat-card"><span>Total API Requests</span><strong data-stat="total-requests">—</strong></article>
+        <article class="stat-card"><span>Total Users</span><strong data-stat="total-users">—</strong></article>
+        <article class="stat-card"><span>Total API Keys</span><strong data-stat="total-api-keys">—</strong></article>
+        <article class="stat-card"><span>Total Endpoints</span><strong data-stat="total-endpoints">—</strong></article>
+        <article class="stat-card"><span>Total Downloads</span><strong data-stat="total-downloads">—</strong></article>
+        <article class="stat-card"><span>Active Users</span><strong data-stat="active-users">—</strong></article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="categories-title">
+      <div class="section-head"><h2 id="categories-title">API Categories</h2></div>
+      <div class="grid grid-3">
+        <a class="card" href="/docs?category=AI"><strong>AI</strong><p class="muted">Chat, translate, summarize, models.</p></a>
+        <a class="card" href="/downloader"><strong>Downloader</strong><p class="muted">Authorized media processing.</p></a>
+        <a class="card" href="/docs?category=Social Media"><strong>Social Media</strong><p class="muted">TikTok, YouTube, Instagram, Spotify.</p></a>
+        <a class="card" href="/docs?category=Utilities"><strong>Utilities</strong><p class="muted">Ping, info, shortener, QR, Base64.</p></a>
+        <a class="card" href="/docs?category=Entertainment"><strong>Entertainment</strong><p class="muted">Media metadata and previews.</p></a>
+        <a class="card" href="/docs?category=Tools"><strong>Tools</strong><p class="muted">Developer tools.</p></a>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="dev-title">
+      <div class="section-head"><h2 id="dev-title">Developer Section</h2></div>
+      <div class="grid grid-2">
+        <a class="card" href="/docs"><strong>API Documentation</strong><p class="muted">Endpoint, parameter, examples, Try It.</p></a>
+        <a class="card" href="/docs"><strong>Code Examples</strong><p class="muted">CURL, Node.js, JavaScript Fetch, Python.</p></a>
+        <a class="card" href="/profile#api-keys"><strong>API Key Management</strong><p class="muted">Generate, copy, rename, revoke, regenerate.</p></a>
+        <a class="card" href="/docs"><strong>Integration Guide</strong><p class="muted">Base URL, X-API-Key, response format.</p></a>
+      </div>
+    </section>
+    <footer class="footer"><span>AYAKA SYNC API · Created by ayakaapi</span><span>Owner: OLPI STORE · Powered by ayakaapi</span></footer>
+  </main>
+  <nav class="bottom-nav" aria-label="Floating bottom navigation">
+    <a class="is-active" href="/"><i data-lucide="sparkles"></i><span>Home</span></a>
+    <a href="/docs"><i data-lucide="book"></i><span>Docs</span></a>
+    <a href="/plans"><i data-lucide="shopping-cart"></i><span>Pland</span></a>
+    <a href="/profile"><i data-lucide="user"></i><span>Profil</span></a>
+    <a href="/admin" data-admin-only hidden><i data-lucide="shield"></i><span>Admin</span></a>
+  </nav>
+  <button class="chat-fab" type="button" data-chat-toggle id="chat-ai" aria-label="Open Chat AI"><i data-lucide="bot"></i></button>
+  <section class="chat-panel" data-chat-panel hidden aria-hidden="true" aria-label="Chat AI">
+    <div class="chat-header"><strong>Chat AI</strong><button class="icon-button" type="button" data-chat-close aria-label="Close chat"><i data-lucide="x"></i></button></div>
+    <div class="chat-log" data-chat-log></div>
+    <form class="chat-form" data-chat-form><input type="text" data-chat-input aria-label="Message" placeholder="Tanya endpoint, CURL, JavaScript, Python..."><button class="btn btn-primary" type="submit">Kirim</button></form>
+  </section>
+  <div class="toast-region" data-toast-region aria-live="polite"></div>
+  <noscript>JavaScript diperlukan untuk fitur interaktif. Endpoint API tetap dapat dipanggil langsung dengan HTTP client.</noscript>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

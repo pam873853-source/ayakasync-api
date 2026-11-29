@@ -1,0 +1,1 @@
+MIGRATION_VERSION = "0001_initial"

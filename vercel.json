@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "frontend",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/s/(.*)", "destination": "/api/index.py" },
+    { "source": "/docs", "destination": "/pages/docs.html" },
+    { "source": "/plans", "destination": "/pages/plans.html" },
+    { "source": "/profile", "destination": "/pages/profile.html" },
+    { "source": "/admin", "destination": "/pages/admin.html" },
+    { "source": "/login", "destination": "/pages/login.html" },
+    { "source": "/register", "destination": "/pages/register.html" },
+    { "source": "/downloader", "destination": "/pages/downloader.html" },
+    { "source": "/home", "destination": "/pages/home.html" },
+    { "source": "/((?!api/|s/|pages/|css/|js/|public/|assets/).*)", "destination": "/index.html" }
+  ]
+}
