@@ -1,12 +1,12 @@
 from sqlalchemy import BigInteger, Boolean, Column, ForeignKey, String, Text, DateTime
 
-from backend.models.base import Base, TimestampMixin
+from backend.models.base import Base, ID, TimestampMixin
 
 
 class APIKey(Base, TimestampMixin):
     __tablename__ = "api_keys"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     user_id = Column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     name = Column(String(128), nullable=False)
     key_prefix = Column(String(32), nullable=False, index=True)

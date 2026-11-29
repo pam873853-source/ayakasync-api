@@ -1,12 +1,12 @@
 from sqlalchemy import JSON, BigInteger, Boolean, Column, DateTime, ForeignKey, Integer, Numeric, String, Text, func
 
-from backend.models.base import Base, TimestampMixin
+from backend.models.base import Base, ID, TimestampMixin
 
 
 class Plan(Base, TimestampMixin):
     __tablename__ = "plans"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     code = Column(String(64), nullable=False, unique=True, index=True)
     name = Column(String(128), nullable=False)
     description = Column(Text)
@@ -25,7 +25,7 @@ class Plan(Base, TimestampMixin):
 class Subscription(Base, TimestampMixin):
     __tablename__ = "subscriptions"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     user_id = Column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     plan_id = Column(BigInteger, ForeignKey("plans.id", ondelete="RESTRICT"), nullable=False, index=True)
     status = Column(String(32), nullable=False, default="ACTIVE", index=True)

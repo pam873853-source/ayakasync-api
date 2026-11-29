@@ -1,12 +1,12 @@
 from sqlalchemy import JSON, BigInteger, Boolean, Column, DateTime, ForeignKey, Integer, String, Text, func
 
-from backend.models.base import Base, TimestampMixin
+from backend.models.base import Base, ID, TimestampMixin
 
 
 class APIEndpoint(Base, TimestampMixin):
     __tablename__ = "api_endpoints"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     slug = Column(String(128), nullable=False, unique=True, index=True)
     name = Column(String(255), nullable=False)
     description = Column(Text, nullable=False, default="")
@@ -28,7 +28,7 @@ class APIEndpoint(Base, TimestampMixin):
 class APIRequest(Base, TimestampMixin):
     __tablename__ = "api_requests"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     user_id = Column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"), index=True)
     api_key_id = Column(BigInteger, ForeignKey("api_keys.id", ondelete="SET NULL"), index=True)
     endpoint_id = Column(BigInteger, ForeignKey("api_endpoints.id", ondelete="SET NULL"), index=True)
@@ -43,7 +43,7 @@ class APIRequest(Base, TimestampMixin):
 class RequestLog(Base, TimestampMixin):
     __tablename__ = "request_logs"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     api_request_id = Column(BigInteger, ForeignKey("api_requests.id", ondelete="SET NULL"), index=True)
     user_id = Column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"), index=True)
     api_key_id = Column(BigInteger, ForeignKey("api_keys.id", ondelete="SET NULL"), index=True)

@@ -35,15 +35,21 @@ def get_engine() -> Engine:
         raise RuntimeError("DATABASE_URL is not configured")
     url = normalize_database_url(settings.database_url)
     connect_args = {}
+    pool_args = {}
     if url.startswith("postgresql"):
         connect_args["sslmode"] = "require"
+        pool_args.update(
+            pool_size=settings.database_pool_size,
+            max_overflow=settings.database_max_overflow,
+            pool_timeout=settings.database_pool_timeout,
+        )
+    if url.startswith("sqlite"):
+        connect_args["check_same_thread"] = False
     _engine = create_engine(
         url,
         pool_pre_ping=True,
-        pool_size=settings.database_pool_size,
-        max_overflow=settings.database_max_overflow,
-        pool_timeout=settings.database_pool_timeout,
         connect_args=connect_args,
+        **pool_args,
     )
     SessionLocal = sessionmaker(bind=_engine, autoflush=False, autocommit=False, expire_on_commit=False)
     return _engine

@@ -1,12 +1,12 @@
 from sqlalchemy import JSON, BigInteger, Column, DateTime, ForeignKey, String, Text, func
 
-from backend.models.base import Base, TimestampMixin
+from backend.models.base import Base, ID, TimestampMixin
 
 
 class DownloaderJob(Base, TimestampMixin):
     __tablename__ = "downloader_jobs"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     user_id = Column(BigInteger, ForeignKey("users.id", ondelete="SET NULL"), index=True)
     api_key_id = Column(BigInteger, ForeignKey("api_keys.id", ondelete="SET NULL"), index=True)
     endpoint_id = Column(BigInteger, ForeignKey("api_endpoints.id", ondelete="SET NULL"), index=True)

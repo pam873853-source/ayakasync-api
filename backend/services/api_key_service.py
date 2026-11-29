@@ -124,6 +124,7 @@ def regenerate_api_key(db: Session, user_id: int, key_id: int) -> tuple[APIKey, 
     key.last_used_at = None
     key.request_count = 0
     db.add(key)
+    db.flush()
     return key, raw_key
 
 

@@ -1,12 +1,12 @@
 from sqlalchemy import JSON, BigInteger, Boolean, Column, DateTime, ForeignKey, Integer, Numeric, String
 
-from backend.models.base import Base, TimestampMixin
+from backend.models.base import Base, ID, TimestampMixin
 
 
 class RedeemCode(Base, TimestampMixin):
     __tablename__ = "redeem_codes"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     code = Column(String(32), nullable=False, unique=True, index=True)
     discount_type = Column(String(16), nullable=False, default="PERCENTAGE")
     discount_value = Column(Numeric(12, 2), nullable=False, default=0)
@@ -22,7 +22,7 @@ class RedeemCode(Base, TimestampMixin):
 class RedeemHistory(Base, TimestampMixin):
     __tablename__ = "redeem_history"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     redeem_code_id = Column(BigInteger, ForeignKey("redeem_codes.id", ondelete="CASCADE"), nullable=False, index=True)
     user_id = Column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     payment_id = Column(BigInteger, ForeignKey("payments.id", ondelete="SET NULL"), index=True)

@@ -1,5 +1,7 @@
-from sqlalchemy import Column, DateTime, func
+from sqlalchemy import BigInteger, Column, DateTime, Integer, func
 from sqlalchemy.orm import DeclarativeBase
+
+ID = BigInteger().with_variant(Integer, "sqlite")
 
 
 class Base(DeclarativeBase):

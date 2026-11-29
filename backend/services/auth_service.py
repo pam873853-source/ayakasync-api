@@ -12,11 +12,9 @@ from backend.utils.security import (
     hash_password,
     hash_reset_token,
     hash_session_token,
-    validate_password,
-    validate_username,
     verify_password,
 )
-from backend.utils.validators import validate_email
+from backend.utils.validators import validate_email, validate_password, validate_username
 
 
 def utc_now() -> datetime:

@@ -154,7 +154,7 @@ def admin_delete_user(user_id: int, request: Request, db: Session = Depends(get_
 @router.get("/users/{user_id}/activity")
 def admin_user_activity(user_id: int, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
     logs = db.query(AdminLog).filter(AdminLog.entity_type == "user", AdminLog.entity_id == str(user_id)).order_by(AdminLog.created_at.desc()).limit(100).all()
-    return success("User activity retrieved", [{"id": log.id, "action": log.action, "metadata": log.metadata, "created_at": log.created_at.isoformat()} for log in logs])
+    return success("User activity retrieved", [{"id": log.id, "action": log.action, "metadata": log.admin_metadata, "created_at": log.created_at.isoformat()} for log in logs])
 
 
 @router.get("/endpoints")
@@ -386,4 +386,4 @@ def admin_update_setting(key: str, payload: SystemSettingUpdate, request: Reques
 @router.get("/logs")
 def admin_logs(db: Session = Depends(get_db), admin: User = Depends(require_admin), limit: int = Query(default=100, ge=1, le=200)):
     logs = db.query(AdminLog).order_by(AdminLog.created_at.desc()).limit(limit).all()
-    return success("Admin logs retrieved", [{"id": log.id, "admin_user_id": log.admin_user_id, "action": log.action, "entity_type": log.entity_type, "entity_id": log.entity_id, "metadata": log.metadata, "created_at": log.created_at.isoformat()} for log in logs])
+    return success("Admin logs retrieved", [{"id": log.id, "admin_user_id": log.admin_user_id, "action": log.action, "entity_type": log.entity_type, "entity_id": log.entity_id, "metadata": log.admin_metadata, "created_at": log.created_at.isoformat()} for log in logs])

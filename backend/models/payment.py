@@ -1,12 +1,12 @@
 from sqlalchemy import JSON, BigInteger, Column, DateTime, ForeignKey, Numeric, String, Text
 
-from backend.models.base import Base, TimestampMixin
+from backend.models.base import Base, ID, TimestampMixin
 
 
 class Payment(Base, TimestampMixin):
     __tablename__ = "payments"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     user_id = Column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     plan_id = Column(BigInteger, ForeignKey("plans.id", ondelete="RESTRICT"), nullable=False, index=True)
     order_number = Column(String(64), nullable=False, unique=True, index=True)
@@ -27,7 +27,7 @@ class Payment(Base, TimestampMixin):
 class PaymentProof(Base, TimestampMixin):
     __tablename__ = "payment_proofs"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     payment_id = Column(BigInteger, ForeignKey("payments.id", ondelete="CASCADE"), nullable=False, index=True)
     uploaded_by = Column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     object_key = Column(Text, nullable=False, unique=True, index=True)

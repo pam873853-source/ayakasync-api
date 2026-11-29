@@ -1,12 +1,12 @@
 from sqlalchemy import BigInteger, Boolean, Column, String, Text, DateTime
 
-from backend.models.base import Base, TimestampMixin
+from backend.models.base import Base, ID, TimestampMixin
 
 
 class User(Base, TimestampMixin):
     __tablename__ = "users"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(ID, primary_key=True, autoincrement=True)
     username = Column(String(64), nullable=False, unique=True, index=True)
     email = Column(String(255), nullable=False, unique=True, index=True)
     display_name = Column(String(128))
